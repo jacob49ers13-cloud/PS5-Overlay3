@@ -129,13 +129,17 @@ body, .controller-container {
     opacity: 1 !important;
 }
 
-/* PS Home Button (hidden unless you add Home_Pressed.png) */
+/* PS5 Home Button */
 .ds4 .meta {
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: 0 0 !important;
     opacity: 0 !important;
 }
 
 .ds4 .meta.pressed {
-    opacity: 0 !important;
+    background-image: url(Ps5_Button_Pressed.png) !important;
+    opacity: 1 !important;
 }
 
 /* Share & Options */

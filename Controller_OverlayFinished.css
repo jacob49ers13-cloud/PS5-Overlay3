@@ -1,0 +1,264 @@
+/*BEGIN Full-Canvas Custom PS5 Controller Styling*/
+body, .controller-container {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Layer 1 (Bottom): Controller Shell */
+.controller.ds4 {
+    background-image: url(Controller_Shell.png) !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    height: 700px !important;
+    width: 912px !important;
+    margin: 0 auto !important;
+    top: 0px !important;
+    left: 0px !important;
+    transform: none !important;
+    position: relative !important;
+}
+
+/* Layer 2 (Middle): Unpressed Buttons & Touchpad */
+.controller.ds4::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 912px;
+    height: 700px;
+    background-image: url(Buttons.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 1 !important;
+    pointer-events: none;
+}
+
+.ds4.disconnected div {
+    display: none;
+}
+
+/* Layer 3 (Top): All Pressed Buttons & Moving Sticks */
+.ds4 .triggers,
+.ds4 .bumpers,
+.ds4 .arrows,
+.ds4 .abxy,
+.ds4 .dpad,
+.ds4 .touchpad,
+.ds4 .meta,
+.ds4 .sticks {
+    z-index: 10 !important;
+}
+
+.ds4 .triggers,
+.ds4 .bumpers,
+.ds4 .arrows,
+.ds4 .abxy,
+.ds4 .dpad,
+.ds4 .touchpad,
+.ds4 .meta {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 912px !important;
+    height: 700px !important;
+    pointer-events: none;
+}
+
+/* Triggers (L2 & R2) */
+.ds4 .trigger {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 912px !important;
+    height: 700px !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: 0 0 !important;
+    transform: none !important;
+    opacity: 0;
+}
+
+.ds4 .trigger.left {
+    background-image: url(L2_Pressed.png) !important;
+}
+
+.ds4 .trigger.right {
+    background-image: url(R2_Pressed.png) !important;
+}
+
+/* Bumpers (L1 & R1) */
+.ds4 .bumper {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 912px !important;
+    height: 700px !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: 0 0 !important;
+    transform: none !important;
+    opacity: 0 !important;
+}
+
+.ds4 .bumper.left {
+    background-image: url(L1_Pressed.png) !important;
+}
+
+.ds4 .bumper.right {
+    background-image: url(R1_Pressed.png) !important;
+}
+
+.ds4 .bumper.pressed {
+    opacity: 1 !important;
+}
+
+/* Touchpad */
+.ds4 .touchpad {
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: 0 0 !important;
+    opacity: 0 !important;
+}
+
+.ds4 .touchpad.pressed {
+    background-image: url(Touchpad_Pressed.png) !important;
+    opacity: 1 !important;
+}
+
+/* PS Home Button (hidden unless you add Home_Pressed.png) */
+.ds4 .meta {
+    opacity: 0 !important;
+}
+
+.ds4 .meta.pressed {
+    opacity: 0 !important;
+}
+
+/* Share & Options */
+.ds4 .back,
+.ds4 .start {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 912px !important;
+    height: 700px !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: 0 0 !important;
+    opacity: 0 !important;
+}
+
+.ds4 .back {
+    background-image: url(Share_Pressed.png) !important;
+}
+
+.ds4 .start {
+    background-image: url(Options_Pressed.png) !important;
+}
+
+.ds4 .back.pressed,
+.ds4 .start.pressed {
+    opacity: 1 !important;
+}
+
+/* Face Buttons (X, Circle, Square, Triangle) */
+.ds4 .abxy .button {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 912px !important;
+    height: 700px !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: 0 0 !important;
+    opacity: 0 !important;
+}
+
+.ds4 .abxy .button.pressed {
+    opacity: 1 !important;
+}
+
+.ds4 .a {
+    background-image: url(X_Pressed.png) !important;
+}
+
+.ds4 .b {
+    background-image: url(Circle_Pressed.png) !important;
+}
+
+.ds4 .x {
+    background-image: url(Square_Pressed.png) !important;
+}
+
+.ds4 .y {
+    background-image: url(Triangle_Pressed.png) !important;
+}
+
+/* D-Pad */
+.ds4 .dpad .face {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 912px !important;
+    height: 700px !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: 0 0 !important;
+    opacity: 0 !important;
+}
+
+.ds4 .dpad .face.pressed {
+    opacity: 1 !important;
+}
+
+.ds4 .face.up {
+    background-image: url(Dpad_Up_Pressed.png) !important;
+}
+
+.ds4 .face.down {
+    background-image: url(Dpad_Down_Pressed.png) !important;
+}
+
+.ds4 .face.left {
+    background-image: url(Dpad_Left_Pressed.png) !important;
+}
+
+.ds4 .face.right {
+    background-image: url(Dpad_Right_Pressed.png) !important;
+}
+
+/* Thumbsticks (Red normally, turns bright white on L3/R3 click) */
+.ds4 .sticks {
+    position: absolute;
+    width: 364px;
+    height: 105px;
+    top: 348px;
+    left: 278px;
+}
+
+.ds4 .stick {
+    position: absolute;
+    background-image: url(Red_Sticks.png) !important;
+    background-repeat: no-repeat !important;
+    height: 94px;
+    width: 94px;
+}
+
+.ds4 .stick.pressed {
+    filter: brightness(5) grayscale(1) !important;
+}
+
+.ds4 .stick.left {
+    top: 0;
+    left: 0;
+}
+
+.ds4 .stick.right {
+    top: calc(100% - 105px);
+    left: calc(100% - 105px);
+}
+/*END Full-Canvas Custom PS5 Controller Styling*/
